@@ -40,7 +40,27 @@ namespace webtest.Controllers
         public IActionResult GoToSuppliers()
         {
             return View("Supplier");
-        }   
+        }
+
+        public IActionResult GoToFinance()
+        {
+            return View("Finance");
+        }
+
+        public IActionResult GoToQLab()
+        {
+            return View("QualityLab");
+        }
+
+        public IActionResult GoToProduct()
+        {
+            return View("Product");
+        }
+
+        public IActionResult GoToAuditLog()
+        {
+            return View("AuditLog");
+        }
 
         public IActionResult Privacy()
         {

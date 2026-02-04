@@ -1,4 +1,30 @@
-﻿@page
-@model webtest.Views.Home.AuditLogModel
-@{
-}
+﻿<main class="main-viewport">
+    <header class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 style="font-weight: 700; color: #1e293b; margin-bottom: 0;">System Audit Logs</h2>
+            <small class="text-muted">Traceability and security event history.</small>
+        </div>
+        <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-download"></i> Export CSV</button>
+    </header>
+
+    <div class="graph-container">
+        <div class="list-group list-group-flush">
+            <div class="list-group-item px-0 py-3 d-flex gap-3">
+                <div class="text-muted small" style="width: 100px;">10:45 AM</div>
+                <div>
+                    <span class="badge bg-primary-subtle text-primary mb-1">Auth</span>
+                    <p class="mb-0 fw-bold">User Rodrigo Castro accessed Financial Reports</p>
+                    <small class="text-muted">IP: 192.168.1.1</small>
+                </div>
+            </div>
+            <div class="list-group-item px-0 py-3 d-flex gap-3">
+                <div class="text-muted small" style="width: 100px;">09:12 AM</div>
+                <div>
+                    <span class="badge bg-warning-subtle text-warning mb-1">Stock</span>
+                    <p class="mb-0 fw-bold">Inventory Adjustment: +500L Raw Milk</p>
+                    <small class="text-muted">System Auto-Update (Batch #442)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
