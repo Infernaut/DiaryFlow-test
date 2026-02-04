@@ -32,6 +32,16 @@ namespace webtest.Controllers
             return View("Login");
         }
 
+        public IActionResult GoToUsers()
+        {
+            return View("User");
+        }   
+
+        public IActionResult GoToSuppliers()
+        {
+            return View("Supplier");
+        }   
+
         public IActionResult Privacy()
         {
             return View();

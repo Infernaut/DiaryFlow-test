@@ -1,51 +1,204 @@
 ﻿@{
-    Layout = null; // We don't want the sidebar here yet
+    Layout = null;
 }
 
-<style>
-    body {
-        background: linear-gradient(135deg, #1e3a8a 0%, #60a5fa 100%);
-        height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: 'Inter', sans-serif;
-    }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | DairyFlow ERP</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 
-    .login-card {
-        background: white;
-        padding: 40px;
-        border-radius: 20px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        width: 100%;
-        max-width: 400px;
-        text-align: center;
-    }
+    <style>
+        :root {
+            --dairy-blue: #1e3a8a;
+            --dairy-sky: #60a5fa;
+            --dairy-white: #ffffff;
+        }
 
-    .btn-dairy {
-        background: #1e3a8a;
-        color: white;
-        width: 100%;
-        padding: 12px;
-        border-radius: 8px;
-        border: none;
-    }
-</style>
+        body {
+            background: #f0f4f8;
+            background-image: radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(96, 165, 250, 0.15) 0px, transparent 50%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            margin: 0;
+        }
 
-<div class="login-card">
-    <i class="bi bi-droplet-fill" style="font-size: 3rem; color: #1e3a8a;"></i>
-    <h2 style="font-weight: 800; color: #1e3a8a;">DAIRYFLOW</h2>
-    <p class="text-muted">Enterprise Resource Planning</p>
+        /* Animated Background "Milk Waves" */
+        .bg-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: white;
+            opacity: 0.4;
+            clip-path: polygon(0 100%, 0 45%, 15% 35%, 32% 43%, 50% 30%, 68% 40%, 84% 32%, 100% 45%, 100% 100%);
+            z-index: -1;
+        }
 
-    <form asp-controller="Home" asp-action="GoToDashboard" method="get">
-        <div class="mb-3 text-start">
-            <label class="form-label">Username</label>
-            <input type="text" class="form-control" placeholder="admin@dairyflow.com">
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+        }
+
+        .logo-wrapper {
+            width: 80px;
+            height: 80px;
+            background: var(--dairy-blue);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 16px rgba(30, 58, 138, 0.2);
+        }
+
+            .logo-wrapper i {
+                font-size: 2.5rem;
+                color: white;
+            }
+
+        .login-card h2 {
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--dairy-blue);
+            margin-bottom: 5px;
+        }
+
+        .login-card p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        .input-group-text {
+            background-color: transparent;
+            border-right: none;
+            color: #94a3b8;
+        }
+
+        .form-control {
+            border-left: none;
+            padding: 12px;
+            border-color: #dee2e6;
+            font-size: 0.95rem;
+        }
+
+            .form-control:focus {
+                box-shadow: none;
+                border-color: var(--dairy-sky);
+            }
+
+                .form-control:focus + .input-group-text {
+                    border-color: var(--dairy-sky);
+                }
+
+        .btn-dairy {
+            background: var(--dairy-blue);
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+            .btn-dairy:hover {
+                background: #152e70;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 15px rgba(30, 58, 138, 0.3);
+            }
+
+        .footer-links {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+            .footer-links a {
+                color: var(--dairy-sky);
+                text-decoration: none;
+            }
+
+                .footer-links a:hover {
+                    text-decoration: underline;
+                }
+
+        .form-check-input:checked {
+            background-color: var(--dairy-blue);
+            border-color: var(--dairy-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-wave"></div>
+
+    <div class="login-card">
+        <div class="logo-wrapper">
+            <i class="bi bi-droplet-fill"></i>
         </div>
-        <div class="mb-4 text-start">
-            <label class="form-label">Password</label>
-            <input type="password" class="form-control" placeholder="••••••••">
+        <h2>DAIRYFLOW</h2>
+        <p>Operational Intelligence Portal</p>
+
+        <form asp-controller="Home" asp-action="GoToDashboard" method="get">
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold" style="color: #475569;">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input type="email" class="form-control" placeholder="rodrigo@dairyflow.com" required>
+                </div>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold" style="color: #475569;">Security Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                    <input type="password" class="form-control" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="remember">
+                    <label class="form-check-label small" for="remember">Keep me logged in</label>
+                </div>
+                <a href="#" class="small text-decoration-none" style="color: var(--dairy-blue);">Forgot?</a>
+            </div>
+
+            <button type="submit" class="btn-dairy">
+                Enter System <i class="bi bi-arrow-right-short" style="font-size: 1.4rem;"></i>
+            </button>
+        </form>
+
+        <div class="footer-links">
+            Authorized Personnel Only. <br>
+            <a href="#">System Support</a> &bull; <a href="#">Security Policy</a>
         </div>
-        <button type="submit" class="btn-dairy">Enter System</button>
-    </form>
-</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
